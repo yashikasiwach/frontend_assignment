@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>SVG Drawing App</title>
+    <style>
+      body {
+        font-family: Arial;
+        background: #f2f2f2;
+        padding: 30px;
+      }
+
+      h1 {
+        text-align: center;
+      }
+
+      #toolbar {
+        text-align: center;
+        margin-bottom: 10px;
+      }
+
+      #canvas {
+        border: 2px solid black;
+        background: white;
+        display: block;
+        margin: auto;
+      }
+
+      button {
+        padding: 8px 15px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>SVG Drawing App</h1>
+
+    <div id="toolbar">
+      <button onclick="clearCanvas()">Clear</button>
+    </div>
+
+    <svg id="canvas" width="700" height="400"></svg>
+
+    <script>
+      const svg = document.getElementById("canvas");
+
+      let isDrawing = false;
+      let points = "";
+      let polyline = null;
+
+      svg.addEventListener("mousedown", (e) => {
+        isDrawing = true;
+        points = `${e.offsetX},${e.offsetY}`;
+
+        polyline = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "polyline"
+        );
+        polyline.setAttribute("points", points);
+        polyline.setAttribute("stroke", "black");
+        polyline.setAttribute("stroke-width", "3");
+        polyline.setAttribute("fill", "none");
+
+        svg.appendChild(polyline);
+      });
+
+      svg.addEventListener("mousemove", (e) => {
+        if (!isDrawing) return;
+        points += ` ${e.offsetX},${e.offsetY}`;
+        polyline.setAttribute("points", points);
+      });
+
+      svg.addEventListener("mouseup", () => {
+        isDrawing = false;
+      });
+
+      function clearCanvas() {
+        svg.innerHTML = "";
+      }
+    </script>
+  </body>
+</html>
